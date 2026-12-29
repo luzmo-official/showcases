@@ -22,14 +22,11 @@ function isVizItem(value: AnalyticsPayload["visualization"]): value is Visualiza
 export function AnalyticsBlock({
   item,
   embed,
-  liveLuzmo,
 }: {
   item: AnalyticsPayload;
   embed: EmbedCredentials | null;
-  liveLuzmo: boolean;
 }) {
   const viz = isVizItem(item.visualization) ? item.visualization : null;
-  const canRenderLive = liveLuzmo && Boolean(embed) && Boolean(viz);
 
   return (
     <section className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -69,7 +66,7 @@ export function AnalyticsBlock({
           {item.recommended_follow_up}
         </p>
       ) : null}
-      {canRenderLive && embed && viz ? (
+      {embed && viz ? (
         <LuzmoChart item={viz} embed={embed} />
       ) : viz ? (
         <p className="text-sm text-slate-500">

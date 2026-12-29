@@ -37,6 +37,7 @@ type ChatMessage = {
   role: "user" | "assistant";
   text: string;
   analytics?: ChatCompletePayload["analytics"];
+  embed?: ChatCompletePayload["embed"];
   confirmationRequired?: boolean;
   forcedDemo?: boolean;
 };
@@ -70,20 +71,19 @@ export function ChatApp() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [retryInDemo, setRetryInDemo] = useState<string | null>(null);
-  const [demoMode, setDemoMode] = useState(true);
   const [liveLuzmo, setLiveLuzmo] = useState(false);
   const [openaiConfigured, setOpenaiConfigured] = useState(false);
-  const [embed, setEmbed] = useState<ChatCompletePayload["embed"]>(null);
+  const [agentConfigured, setAgentConfigured] = useState(false);
   const [userName, setUserName] = useState("Avery Chen");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void fetch("/api/status")
       .then((res) => res.json())
-      .then((data: { demoMode: boolean; liveLuzmo: boolean; openaiConfigured: boolean; currentUser: { name: string } }) => {
-        setDemoMode(data.demoMode);
+      .then((data: { liveLuzmo: boolean; openaiConfigured: boolean; agentConfigured?: boolean; currentUser: { name: string } }) => {
         setLiveLuzmo(data.liveLuzmo);
         setOpenaiConfigured(data.openaiConfigured);
+        setAgentConfigured(Boolean(data.agentConfigured));
         setUserName(data.currentUser.name);
       })
       .catch(() => undefined);
@@ -133,7 +133,6 @@ export function ChatApp() {
         buffer = parsed.rest;
         for (const event of parsed.events) {
           if (event.type === "status") {
-            setDemoMode(event.demoMode);
             setLiveLuzmo(event.liveLuzmo);
             setOpenaiConfigured(event.openaiConfigured);
             setTurnId(event.turnId);
@@ -151,8 +150,6 @@ export function ChatApp() {
           }
           if (event.type === "complete") {
             setConversationId(event.payload.conversationId);
-            setEmbed(event.payload.embed);
-            setDemoMode(event.payload.demoMode);
             setLiveLuzmo(event.payload.liveLuzmo);
             setMessages((current) => [
               ...current,
@@ -161,6 +158,7 @@ export function ChatApp() {
                 role: "assistant",
                 text: event.payload.text,
                 analytics: event.payload.analytics,
+                embed: event.payload.embed,
                 confirmationRequired: event.payload.confirmationRequired,
                 forcedDemo: event.payload.forcedDemo,
               },
@@ -201,6 +199,11 @@ export function ChatApp() {
             <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-600">
               {openaiConfigured ? "OpenAI orchestration" : "Deterministic demo routing"}
             </span>
+            {agentConfigured && liveLuzmo ? (
+              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
+                Saved Luzmo agent
+              </span>
+            ) : null}
           </div>
         </div>
       </header>
@@ -258,8 +261,7 @@ export function ChatApp() {
                       <AnalyticsBlock
                         key={`${item.account_id ?? "row"}-${index}`}
                         item={item}
-                        embed={embed}
-                        liveLuzmo={liveLuzmo}
+                        embed={message.embed ?? null}
                       />
                     ))}
                   </div>
@@ -282,7 +284,7 @@ export function ChatApp() {
                 ) : null}
               </div>
             ) : null}
-            {demoMode && !liveLuzmo ? (
+            {!liveLuzmo ? (
               <p className="text-xs text-slate-400">
                 Analytics results in Demo mode are representative fixtures. They are not live Luzmo queries.
               </p>

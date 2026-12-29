@@ -307,7 +307,7 @@ export async function runOpenAiTurn(options: {
   const visualizations = analytics.flatMap((item) =>
     isVisualization(item.visualization) ? [item.visualization] : []
   );
-  const embed = liveLuzmo()
+  const embed = visualizations.length
     ? await mintEmbedCredentials(datasetIdsFromVisualizations(visualizations))
     : null;
 

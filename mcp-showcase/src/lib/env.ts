@@ -18,6 +18,10 @@ export function luzmoAppServer() {
   return read("LUZMO_APP_SERVER") || "https://app.luzmo.com";
 }
 
+export function luzmoAgentConfigured() {
+  return Boolean(read("LUZMO_AGENT_ID"));
+}
+
 export function luzmoMcpUrl() {
   const base = read("LUZMO_MCP_URL") || "https://api.luzmo.com/0.1.0/mcp";
   const agentId = read("LUZMO_AGENT_ID");
@@ -57,6 +61,11 @@ export function demoMode() {
 
 export function liveLuzmo() {
   return luzmoConfigured();
+}
+
+// Luzmo MCP is only called from the OpenAI route; demo routing uses fixtures.
+export function liveTurnsAvailable() {
+  return openaiConfigured() && liveLuzmo();
 }
 
 export function mcpAuthorization(): string | undefined {

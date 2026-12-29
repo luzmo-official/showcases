@@ -1,4 +1,4 @@
-import { demoMode, liveLuzmo, openaiConfigured, openaiModel } from "@/lib/env";
+import { liveLuzmo, openaiConfigured, openaiModel } from "@/lib/env";
 import { runDemoTurn } from "@/lib/demo/orchestrator";
 import { runOpenAiTurn } from "@/lib/openai/orchestrator";
 import { startTurn } from "@/lib/trace";
@@ -72,13 +72,14 @@ export async function POST(request: Request) {
 
   const turnId = crypto.randomUUID();
   const useModel = openaiConfigured() && !forceDemo;
+  const liveTurn = useModel && liveLuzmo();
   const trace = startTurn({
     turnId,
     conversationId,
     mode: useModel ? "openai" : "demo",
     messageChars: message.length,
     model: useModel ? openaiModel() : undefined,
-    liveLuzmo: liveLuzmo(),
+    liveLuzmo: liveTurn,
     forceDemo,
   });
 
@@ -90,8 +91,8 @@ export async function POST(request: Request) {
       try {
         emit({
           type: "status",
-          demoMode: demoMode(),
-          liveLuzmo: liveLuzmo(),
+          demoMode: !liveTurn,
+          liveLuzmo: liveTurn,
           openaiConfigured: openaiConfigured(),
           turnId,
         });

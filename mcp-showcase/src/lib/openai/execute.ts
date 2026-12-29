@@ -38,6 +38,7 @@ function asStringArray(value: unknown) {
   return value.filter((item): item is string => typeof item === "string");
 }
 
+// Prompt-level guidance only: MCP still runs with the server key's own data access.
 function withAuthorizedAccounts(args: Record<string, unknown>, accountIds: string[]) {
   if (accountIds.length === 0) return args;
   const key = QUESTION_KEYS.find((name) => typeof args[name] === "string");
@@ -85,7 +86,10 @@ export async function executeNativeTool(
   if (isLuzmoTool(name)) {
     try {
       const argsForCall = isLuzmoAnalyticsTool(name)
-        ? withAuthorizedAccounts(args, accountIds)
+        ? withAuthorizedAccounts(
+            args,
+            accountIds.length ? accountIds : getAccessibleAccountIds(userId)
+          )
         : args;
       const raw = await callLuzmoTool(name, argsForCall);
       const parsed = parseMcpResult(raw);

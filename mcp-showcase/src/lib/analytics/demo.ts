@@ -22,11 +22,12 @@ export type DemoAnalyticsResult = {
   source: "demo";
 };
 
+// Weekly adoption_score values from data/account_usage_weekly.csv.
 const SERIES: Record<string, number[]> = {
-  acc_northstar: [92, 88, 84, 79, 74, 71, 68, 61],
-  acc_harbor: [70, 68, 63, 59, 54, 50, 47, 42],
-  acc_brightline: [55, 57, 58, 60, 61, 63, 64, 66],
-  acc_summit: [40, 41, 39, 42, 44, 43, 45, 46],
+  acc_northstar: [82, 80, 77, 74, 70, 68, 64, 61],
+  acc_harbor: [78, 76, 74, 75, 71, 69, 67, 66],
+  acc_pioneer: [60, 63, 65, 68, 71, 74, 76, 78],
+  acc_summit: [78, 79, 78, 80, 79, 80, 80, 79],
 };
 
 const SUMMARIES: Record<
@@ -35,21 +36,21 @@ const SUMMARIES: Record<
 > = {
   acc_northstar: {
     summary:
-      "Product adoption declined for five consecutive weeks, driven primarily by lower dashboard activity among editor users.",
+      "The adoption score fell every week, from 82 to 61, as weekly active users dropped from 184 to 137.",
     recommended_follow_up:
-      "Review editor engagement with the customer before the renewal discussion.",
+      "Review the drop in active users with the customer before the renewal discussion.",
   },
   acc_harbor: {
     summary:
-      "Weekly active editors fell steadily over eight weeks, with the steepest drop after week four.",
+      "The adoption score fell from 78 to 66 over eight weeks, with the steepest drop after week four.",
     recommended_follow_up:
-      "Confirm whether the operations team completed onboarding for the new warehouse cohort.",
+      "Ask what changed for the team around week five before the renewal discussion.",
   },
-  acc_brightline: {
+  acc_pioneer: {
     summary:
-      "Adoption increased modestly over eight weeks, led by viewer traffic on shared reports.",
+      "The adoption score rose every week, from 60 to 78, as weekly active users grew from 180 to 230.",
     recommended_follow_up:
-      "Keep the expansion conversation focused on remaining unused editor seats.",
+      "Use the growth in active users to support the renewal conversation.",
   },
   acc_summit: {
     summary:

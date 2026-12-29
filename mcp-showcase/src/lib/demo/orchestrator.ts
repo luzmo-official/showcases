@@ -5,7 +5,7 @@ import {
   queryAccountData,
 } from "@/lib/crm/mock-accounts";
 import { searchMarkdownFiles } from "@/lib/docs/search";
-import { demoMode, liveLuzmo, openaiConfigured } from "@/lib/env";
+import { openaiConfigured } from "@/lib/env";
 import { rememberAccountIds } from "@/lib/sessions";
 import type { TurnTrace } from "@/lib/trace";
 import type {
@@ -34,7 +34,7 @@ export function classifyDemoIntent(message: string): DemoRoute {
 }
 
 function extractAccountName(message: string) {
-  const match = message.match(/northstar health|harbor logistics|brightline education|summit retail|cascade bank/i);
+  const match = message.match(/northstar health|harbor financial|pioneer retail|summit manufacturing|lumina systems/i);
   return match?.[0] ?? "Northstar Health";
 }
 
@@ -233,8 +233,8 @@ export async function runDemoTurn(options: {
     activity: steps,
     analytics,
     embed: null,
-    liveLuzmo: liveLuzmo(),
-    demoMode: demoMode(),
+    liveLuzmo: false,
+    demoMode: true,
     openaiConfigured: openaiConfigured(),
     confirmationRequired: false,
     forcedDemo,

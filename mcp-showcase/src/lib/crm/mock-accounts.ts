@@ -15,6 +15,7 @@ export type Account = {
   contract_status: string;
 };
 
+// Account ids, names, and segments match data/account_usage_weekly.csv.
 export const MOCK_ACCOUNTS: Account[] = [
   {
     account_id: "acc_northstar",
@@ -28,17 +29,17 @@ export const MOCK_ACCOUNTS: Account[] = [
   },
   {
     account_id: "acc_harbor",
-    account_name: "Harbor Logistics",
+    account_name: "Harbor Financial",
     owner: "Avery Chen",
     owner_id: CURRENT_USER.id,
     plan: "Growth",
     renewal_date: "2026-10-15",
-    segment: "Mid-market",
+    segment: "SMB",
     contract_status: "active",
   },
   {
-    account_id: "acc_brightline",
-    account_name: "Brightline Education",
+    account_id: "acc_pioneer",
+    account_name: "Pioneer Retail",
     owner: "Avery Chen",
     owner_id: CURRENT_USER.id,
     plan: "Enterprise",
@@ -48,22 +49,22 @@ export const MOCK_ACCOUNTS: Account[] = [
   },
   {
     account_id: "acc_summit",
-    account_name: "Summit Retail",
+    account_name: "Summit Manufacturing",
     owner: "Avery Chen",
     owner_id: CURRENT_USER.id,
     plan: "Growth",
     renewal_date: "2026-12-20",
-    segment: "Mid-market",
+    segment: "Enterprise",
     contract_status: "active",
   },
   {
-    account_id: "acc_cascade",
-    account_name: "Cascade Bank",
+    account_id: "acc_lumina",
+    account_name: "Lumina Systems",
     owner: "Jordan Blake",
     owner_id: "usr_jordan",
     plan: "Enterprise",
     renewal_date: "2026-10-28",
-    segment: "Enterprise",
+    segment: "Mid-market",
     contract_status: "active",
   },
 ];

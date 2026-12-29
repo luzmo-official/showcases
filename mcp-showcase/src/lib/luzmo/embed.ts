@@ -1,4 +1,5 @@
 import Luzmo from "@luzmo/nodejs-sdk";
+import { CURRENT_USER } from "@/lib/crm/mock-accounts";
 import {
   liveLuzmo,
   luzmoApiHost,
@@ -8,6 +9,8 @@ import {
   luzmoDatasetIds,
 } from "@/lib/env";
 import type { EmbedCredentials } from "@/lib/types";
+
+const TOKEN_TTL_MS = 60 * 60 * 1000;
 
 export async function mintEmbedCredentials(
   chartDatasetIds: string[] = []
@@ -26,9 +29,11 @@ export async function mintEmbedCredentials(
     });
     const auth = await client.create("authorization", {
       type: "embed",
-      username: "usr_avery",
-      name: "Avery Chen",
-      email: "avery.chen@example.com",
+      username: CURRENT_USER.id,
+      name: CURRENT_USER.name,
+      email: CURRENT_USER.email,
+      suborganization: "MCP Showcase",
+      expiry: new Date(Date.now() + TOKEN_TTL_MS).toISOString(),
       access: {
         datasets: datasetIds.map((id) => ({ id, rights: "use" })),
       },
